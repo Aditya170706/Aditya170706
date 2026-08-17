@@ -8,6 +8,13 @@
   <img src="https://readme-typing-svg.demolab.com/?lines=Building+with+Python+%26+ML;Exploring+NLP+%2B+Knowledge+Graphs;Learning+Solidity+%26+Blockchain+Security;Always+shipping+something+new&font=Fira+Code&center=true&width=600&height=45&color=94A3B8&vCenter=true&size=20" />
 </a>
 
+<br/><br/>
+
+<!-- Live portfolio CTA — real glassmorphism + hover live here (GitHub strips CSS/JS from README rendering, so true glass-blur/hover only runs on an actual page) -->
+<a href="https://Aditya170706.github.io/Aditya170706/">
+<img src="https://img.shields.io/badge/✨_View_Interactive_Portfolio-8b7cff?style=for-the-badge&labelColor=0d1220" />
+</a>
+
 </div>
 
 <br/>
@@ -121,6 +128,21 @@ ML regression model for car price prediction, deployed live on Streamlit.
 </td>
 </tr>
 </table>
+
+<br/>
+
+### 🔬 Research Interests
+
+<details>
+<summary><b>Click to expand</b></summary>
+<br/>
+
+- 🤖 Artificial Intelligence & Machine Learning
+- 🔐 Cybersecurity
+- 🌐 Distributed Systems & Blockchain Security
+- 🧑‍💻 Human–Computer Interaction
+
+</details>
 
 <br/>
 
