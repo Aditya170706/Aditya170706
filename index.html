@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Singla — AI/ML Engineer</title>
+<meta name="description" content="Aditya Singla — B.Tech CS (AI & ML), Manipal University Jaipur. Building knowledge graphs, NLP pipelines, and applied ML systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#080b14;
+    --bg-1:#0d1220;
+    --bg-2:#131a2c;
+    --violet:#8b7cff;
+    --cyan:#3fe0d0;
+    --glass-bg:rgba(255,255,255,0.055);
+    --glass-bg-hover:rgba(255,255,255,0.09);
+    --glass-border:rgba(255,255,255,0.10);
+    --glass-border-hover:rgba(139,124,255,0.55);
+    --text-hi:#eef1f8;
+    --text-mid:#a8b0c4;
+    --text-lo:#6b7387;
+    --radius:20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:
+      radial-gradient(ellipse 900px 600px at 12% -5%, rgba(139,124,255,0.20), transparent 60%),
+      radial-gradient(ellipse 800px 700px at 90% 10%, rgba(63,224,208,0.14), transparent 55%),
+      radial-gradient(ellipse 900px 600px at 50% 100%, rgba(139,124,255,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+    color:var(--text-hi);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  #graph{position:fixed; inset:0; z-index:0; opacity:0.55; pointer-events:none;}
+  .wrap{position:relative; z-index:1;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(8,11,20,0.55);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:1.05rem; letter-spacing:0.02em;}
+  .logo span{background:linear-gradient(120deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .navlinks{display:flex; gap:2rem; list-style:none;}
+  .navlinks a{color:var(--text-mid); text-decoration:none; font-size:0.92rem; transition:color 0.2s ease; position:relative;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--text-hi);}
+  .navlinks a::after{content:''; position:absolute; left:0; bottom:-4px; width:0; height:1.5px; background:linear-gradient(90deg,var(--violet),var(--cyan)); transition:width 0.25s ease;}
+  .navlinks a:hover::after{width:100%;}
+
+  /* HERO */
+  .hero{
+    min-height:88vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:6vw; max-width:980px; margin:0 auto;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--cyan);
+    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.4rem;
+    padding:6px 14px; border:1px solid rgba(63,224,208,0.3); border-radius:999px;
+    background:rgba(63,224,208,0.06); width:fit-content;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .hero h1{font-size:clamp(2.6rem, 7vw, 5rem); line-height:1.02; font-weight:700; color:var(--text-hi);}
+  .hero h1 .accent{background:linear-gradient(120deg,var(--violet) 10%,var(--cyan) 90%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .typing-line{
+    margin-top:1.3rem; font-family:'JetBrains Mono'; font-size:clamp(0.95rem,2vw,1.15rem);
+    color:var(--text-mid); min-height:1.6em;
+  }
+  .typing-line .cursor{display:inline-block; width:2px; background:var(--cyan); margin-left:2px; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.lede{margin-top:1.6rem; max-width:560px; color:var(--text-mid); font-size:1.05rem; line-height:1.6;}
+  .cta-row{display:flex; gap:1rem; margin-top:2.4rem; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:12px; font-size:0.92rem; font-weight:500;
+    text-decoration:none; transition:all 0.25s cubic-bezier(.2,.8,.2,1);
+    border:1px solid var(--glass-border);
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--violet),var(--cyan)); color:#080b14; font-weight:600; border:none;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 12px 28px -8px rgba(139,124,255,0.55);}
+  .btn-ghost{background:var(--glass-bg); color:var(--text-hi); backdrop-filter:blur(10px);}
+  .btn-ghost:hover{background:var(--glass-bg-hover); border-color:var(--glass-border-hover); transform:translateY(-3px);}
+
+  /* SECTIONS */
+  section{padding:7vw 6vw; max-width:1180px; margin:0 auto;}
+  .section-head{margin-bottom:2.6rem;}
+  .section-num{font-family:'JetBrains Mono'; color:var(--cyan); font-size:0.8rem; letter-spacing:0.1em;}
+  .section-title{font-size:clamp(1.7rem,3.5vw,2.4rem); margin-top:0.4rem;}
+
+  /* GLASS CARD BASE */
+  .glass{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 8px 32px -12px rgba(0,0,0,0.5);
+    transition:transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .glass:hover{
+    transform:translateY(-6px);
+    border-color:var(--glass-border-hover);
+    background:var(--glass-bg-hover);
+    box-shadow:0 20px 45px -18px rgba(139,124,255,0.35), 0 0 0 1px rgba(139,124,255,0.15) inset;
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:1.5rem;}
+  @media (max-width:780px){.about-grid{grid-template-columns:1fr;}}
+  .about-card{padding:2.4rem;}
+  .about-card p{color:var(--text-mid); line-height:1.75; font-size:1rem;}
+  .about-card p + p{margin-top:1rem;}
+  .stat-card{padding:1.8rem; display:flex; flex-direction:column; justify-content:center; gap:0.5rem;}
+  .stat-num{font-family:'Space Grotesk'; font-size:2.2rem; font-weight:700; background:linear-gradient(120deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat-label{color:var(--text-lo); font-size:0.85rem; font-family:'JetBrains Mono';}
+  .stat-stack{display:flex; flex-direction:column; gap:1.2rem;}
+
+  /* SKILLS */
+  .skill-group{margin-bottom:1.8rem;}
+  .skill-group-label{font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--text-lo); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.9rem;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:0.6rem;}
+  .pill{
+    padding:8px 16px; border-radius:999px; font-size:0.85rem; color:var(--text-mid);
+    background:var(--glass-bg); border:1px solid var(--glass-border);
+    backdrop-filter:blur(10px); transition:all 0.25s ease; cursor:default;
+  }
+  .pill:hover{color:var(--text-hi); border-color:var(--glass-border-hover); transform:translateY(-2px) scale(1.04); box-shadow:0 8px 18px -8px rgba(63,224,208,0.4);}
+
+  /* PROJECTS */
+  .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem;}
+  @media (max-width:780px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{padding:2rem; display:flex; flex-direction:column; height:100%; position:relative; overflow:hidden;}
+  .project-card::before{
+    content:''; position:absolute; top:-40%; right:-40%; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle,rgba(139,124,255,0.25),transparent 70%); opacity:0; transition:opacity 0.4s ease;
+  }
+  .project-card:hover::before{opacity:1;}
+  .project-tag{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--cyan); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.9rem;}
+  .project-card h3{font-size:1.3rem; margin-bottom:0.8rem;}
+  .project-card p{color:var(--text-mid); font-size:0.92rem; line-height:1.65; flex-grow:1;}
+  .tech-row{display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.3rem;}
+  .tech-chip{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--text-lo); padding:4px 10px; border:1px solid var(--glass-border); border-radius:6px;}
+  .project-link{margin-top:1.3rem; display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text-hi); text-decoration:none; font-weight:500;}
+  .project-link .arrow{transition:transform 0.25s ease;}
+  .project-link:hover .arrow{transform:translateX(5px);}
+  .project-card.full{grid-column:1 / -1;}
+
+  /* RESEARCH TAGS */
+  .tag-cluster{display:flex; flex-wrap:wrap; gap:1rem;}
+  .tag-big{
+    padding:1.4rem 1.8rem; font-size:1rem; font-weight:500; color:var(--text-hi);
+  }
+
+  /* FOOTER */
+  footer{padding:5vw 6vw 4vw; text-align:center;}
+  .contact-card{padding:3.2rem 2rem; max-width:640px; margin:0 auto;}
+  .contact-card h2{font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:0.8rem;}
+  .contact-card p{color:var(--text-mid); margin-bottom:2rem;}
+  .social-row{display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;}
+  .foot-note{margin-top:3rem; color:var(--text-lo); font-size:0.8rem; font-family:'JetBrains Mono';}
+
+  ::selection{background:rgba(139,124,255,0.4); color:#fff;}
+  a:focus-visible, .pill:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<canvas id="graph"></canvas>
+
+<div class="wrap">
+
+<nav>
+  <div class="logo">AS<span>.</span></div>
+  <ul class="navlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span> Open to research & internship roles</div>
+  <h1>Aditya Singla<br><span class="accent">builds systems that learn.</span></h1>
+  <div class="typing-line mono" id="typing"></div>
+  <p class="lede">B.Tech Computer Science (AI & ML) undergrad at Manipal University Jaipur — turning messy, unstructured data (scanned lab reports, ancient Sanskrit verse) into structured, usable intelligence.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#work">View Work →</a>
+    <a class="btn btn-ghost" href="https://github.com/Aditya170706" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" href="mailto:adityaworkspace1706@gmail.com">Say Hello</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <div class="section-num">01 · About</div>
+    <h2 class="section-title">The short version</h2>
+  </div>
+  <div class="about-grid">
+    <div class="glass about-card">
+      <p>I'm a Computer Science undergraduate specializing in AI & ML at Manipal University Jaipur, currently maintaining a 9.15/10 CGPA. Most of my work sits at the intersection of NLP, applied ML, and messy real-world data — from OCR'd medical reports to 2,000-year-old Sanskrit manuscripts.</p>
+      <p>Outside coursework, I'm a self-taught explorer of blockchain systems and smart contract security, and I spend downtime working through DSA problems and hackathons.</p>
+    </div>
+    <div class="stat-stack">
+      <div class="glass stat-card">
+        <div class="stat-num">9.15<span style="font-size:1.1rem;">/10</span></div>
+        <div class="stat-label">CGPA · MUJ '28</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">DSA problems solved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <div class="section-num">02 · Selected Work</div>
+    <h2 class="section-title">Things I've built</h2>
+  </div>
+  <div class="project-grid">
+
+    <div class="glass project-card full">
+      <div class="project-tag">Ongoing · PBL-II, AIML Dept</div>
+      <h3>Vedic Shloka Intelligence & Mathematical Knowledge Extraction</h3>
+      <p>A 4-phase AI pipeline that classifies and extracts mathematical knowledge from ancient Sanskrit Vedic shlokas. Fine-tuned IndicBERT for Veda identification and domain/branch classification, built a Neo4j knowledge graph (177 nodes, 510+ edges) from 225 public-domain shlokas, and layered hybrid retrieval — semantic search, keyword search, and graph queries — with SymPy-based formula generation. Shipped as a FastAPI backend + Streamlit UI, backed by 129 passing tests.</p>
+      <div class="tech-row">
+        <span class="tech-chip">PyTorch</span>
+        <span class="tech-chip">IndicBERT</span>
+        <span class="tech-chip">Neo4j</span>
+        <span class="tech-chip">FastAPI</span>
+        <span class="tech-chip">SymPy</span>
+        <span class="tech-chip">Sentence Transformers</span>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-tag">Research prototype</div>
+      <h3>Medical Insurance Claim Estimation</h3>
+      <p>Automates insurance claim estimation from scanned medical reports — an OCR + NLP ingestion pipeline extracts patient details and lab values, ML models predict probable disease from clinical features, and predictions map to coverage rules to estimate claimable amounts. Includes ongoing study of prediction robustness under noisy OCR output.</p>
+      <div class="tech-row">
+        <span class="tech-chip">OpenCV</span>
+        <span class="tech-chip">OCR</span>
+        <span class="tech-chip">NLP</span>
+        <span class="tech-chip">scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-tag">Deployed · Live demo</div>
+      <h3>Car Price Prediction Model</h3>
+      <p>A regression model trained to estimate used-car prices from listing features, deployed as a live interactive app on Streamlit.</p>
+      <div class="tech-row">
+        <span class="tech-chip">scikit-learn</span>
+        <span class="tech-chip">Pandas</span>
+        <span class="tech-chip">Streamlit</span>
+      </div>
+      <a class="project-link" href="https://car-pricepredictor-aguzyjvnxdymwyzsqcpcth.streamlit.app/" target="_blank" rel="noopener">Try it live <span class="arrow">→</span></a>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="section-num">03 · Toolkit</div>
+    <h2 class="section-title">What I build with</h2>
+  </div>
+  <div class="glass" style="padding:2.4rem;">
+    <div class="skill-group">
+      <div class="skill-group-label">Languages</div>
+      <div class="pill-row">
+        <span class="pill">Python</span><span class="pill">C++</span><span class="pill">JavaScript</span>
+        <span class="pill">HTML / CSS</span><span class="pill">Solidity (learning)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">AI / ML & Data</div>
+      <div class="pill-row">
+        <span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Scikit-learn</span>
+        <span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">NLTK</span>
+        <span class="pill">Matplotlib</span><span class="pill">Seaborn</span><span class="pill">BeautifulSoup</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Tools & Platforms</div>
+      <div class="pill-row">
+        <span class="pill">Linux</span><span class="pill">VS Code</span><span class="pill">Jupyter</span><span class="pill">Selenium</span>
+      </div>
+    </div>
+    <div class="skill-group" style="margin-bottom:0;">
+      <div class="skill-group-label">Core CS</div>
+      <div class="pill-row">
+        <span class="pill">DSA</span><span class="pill">OOP</span><span class="pill">DBMS</span><span class="pill">OS</span><span class="pill">DAA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="section-head">
+    <div class="section-num">04 · Research Interests</div>
+    <h2 class="section-title">What pulls my curiosity</h2>
+  </div>
+  <div class="tag-cluster">
+    <div class="glass tag-big">Artificial Intelligence & Machine Learning</div>
+    <div class="glass tag-big">Cybersecurity</div>
+    <div class="glass tag-big">Distributed Systems & Blockchain Security</div>
+    <div class="glass tag-big">Human–Computer Interaction</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="glass contact-card">
+    <h2>Let's build something.</h2>
+    <p>Open to research collaborations, internships, and interesting problems.</p>
+    <div class="social-row">
+      <a class="btn btn-primary" href="mailto:adityaworkspace1706@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/adityasingla-220079215" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Aditya170706" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="foot-note">designed & built by Aditya Singla · 2026</div>
+</footer>
+
+</div>
+
+<script>
+// Typing effect
+const lines = [
+  "Fine-tuning IndicBERT on 2,000-year-old Sanskrit verse.",
+  "Extracting structure from noisy OCR & lab reports.",
+  "Learning Solidity & smart contract security.",
+  "Turning knowledge graphs into working retrieval systems."
+];
+const typingEl = document.getElementById('typing');
+let li = 0, ci = 0, deleting = false;
+function typeTick(){
+  const current = lines[li];
+  if(!deleting){
+    ci++;
+    if(ci > current.length){ deleting = true; setTimeout(typeTick, 1400); return; }
+  } else {
+    ci--;
+    if(ci === 0){ deleting = false; li = (li+1) % lines.length; }
+  }
+  typingEl.innerHTML = current.slice(0, ci) + '<span class="cursor">&nbsp;</span>';
+  setTimeout(typeTick, deleting ? 28 : 45);
+}
+typeTick();
+
+// Ambient knowledge-graph canvas background
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+let w, h, nodes = [];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const NODE_COUNT = Math.min(70, Math.floor((w*h)/22000));
+for(let i=0;i<NODE_COUNT;i++){
+  nodes.push({
+    x: Math.random()*w,
+    y: Math.random()*h,
+    vx: (Math.random()-0.5)*0.18,
+    vy: (Math.random()-0.5)*0.18,
+    r: Math.random()*1.6+0.6
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<nodes.length;i++){
+    const n = nodes[i];
+    if(!reduceMotion){
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<0||n.x>w) n.vx*=-1;
+      if(n.y<0||n.y>h) n.vy*=-1;
+    }
+    for(let j=i+1;j<nodes.length;j++){
+      const m = nodes[j];
+      const dx = n.x-m.x, dy = n.y-m.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist < 150){
+        ctx.strokeStyle = `rgba(139,124,255,${(1-dist/150)*0.12})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(n.x,n.y); ctx.lineTo(m.x,m.y);
+        ctx.stroke();
+      }
+    }
+  }
+  for(const n of nodes){
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(63,224,208,0.5)';
+    ctx.fill();
+  }
+  if(!reduceMotion) requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
